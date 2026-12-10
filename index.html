@@ -8,6 +8,7 @@
 
   <!-- style for tables and layout -->
   <style>
+<style>
     body {
       background-color: #FFFFFF;
       max-width: 950px;
@@ -45,20 +46,28 @@
       text-align: justify;
     }
 
-    .image-row {
+    .analysis-container {
       display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      margin: 25px 0;
+      gap: 30px;
+      align-items: flex-start;
+      margin-bottom: 25px;
     }
 
-    .image-row figure {
-      width: 48%;
-      margin: 0;
+    .analysis-text {
+      flex: 1;
+    }
+
+    .analysis-images {
+      width: 380px;
+      flex-shrink: 0;
+    }
+
+    .analysis-images figure {
+      margin: 0 0 20px 0;
       text-align: center;
     }
 
-    .image-row img {
+    .analysis-images img {
       width: 100%;
       height: auto;
       border: 1px solid #dddddd;
@@ -69,6 +78,7 @@
       margin-top: 8px;
       color: #333333;
     }
+  </style>
   </style>
 </head>
 
@@ -141,21 +151,37 @@ As nighttime arrives, the stars that were once impossible to see come to life an
 <hr>
 <h3 id="Analysis and Discussion">Analysis and Discussion</h3>
 
-<p class="ex1">
-  Among other astronomical phenomena like black holes, supernovae and solar eclipses, variable stars are uniquely important because their discovery has helped push science and astronomy to a wide range of discoveries about the size and evolution of the universe. They have also helped astronomers measure distances in space and study stellar evolution.
-</p>
+<div class="analysis-container">
+  <div class="analysis-text">
+    <p class="ex1">
+      Among other astronomical phenomena like black holes, supernovae and solar eclipses, variable stars are uniquely important because their discovery has helped push science and astronomy to a wide range of discoveries about the size and evolution of the universe. They have also helped astronomers measure distances in space and study stellar evolution.
+    </p>
 
-<p class="ex1">
-  There are two main types of variable stars, intrinsic and extrinsic. Intrinsic means that the brightness change is because of the physical processes within the actual star. A good example would be pulsation, and this is where the outer layer of the star continues to expand and contract. When the star contracts, the temperature increases greatly meaning that the star becomes brighter. Whereas when the star expands, the temperature decreases leading to the star becoming dimmer. This allows astronomers a chance to further learn about the internal structure and processes that happens in these stars.
-</p>
+    <p class="ex1">
+      There are two main types of variable stars, intrinsic and extrinsic. Intrinsic means that the brightness change is because of the physical processes within the actual star. A good example would be pulsation, and this is where the outer layer of the star continues to expand and contract. When the star contracts, the temperature increases greatly meaning that the star becomes brighter. Whereas when the star expands, the temperature decreases leading to the star becoming dimmer. This allows astronomers a chance to further learn about the internal structure and processes that happens in these stars.
+    </p>
 
-<p class="ex1">
-  One star to note is the Cepheid variable stars, this is an example of an intrinsic star that changes in brightness due to pulsation. Cepheid variable stars are important since their brightness change is something you can predict. Astronomers have been able to figure out the distance accurately from earth by using their brightness change; by comparing the true brightness of the star and the level of brightness that you can see from earth.
-</p>
+    <p class="ex1">
+      One star to note is the Cepheid variable stars, this is an example of an intrinsic star that changes in brightness due to pulsation. Cepheid variable stars are important since their brightness change is something you can predict. Astronomers have been able to figure out the distance accurately from earth by using their brightness change; by comparing the true brightness of the star and the level of brightness that you can see from earth.
+    </p>
 
-<p class="ex1">
-  However, Algol, which is referred to as the "Demon Star", is an example of an extrinsic variable star. Unlike Intrinsic variable stars, Algol doesn't change in brightness due to physical processes it is an eclipsing binary system.
-</p>
+    <p class="ex1">
+      However, Algol, which is referred to as the "Demon Star", is an example of an extrinsic variable star. Unlike Intrinsic variable stars, Algol doesn't change in brightness due to physical processes it is an eclipsing binary system.
+    </p>
+  </div>
+
+  <div class="analysis-images">
+    <figure>
+      <img src="image-1.png" alt="Variable Star">
+      <figcaption>Figure 1: This picture shows a Cepheid Variable Star - L Carinae. The star changes in size and brightness because of pulsation.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="lightcurve.jpg" alt="Eclipsing Variable Star">
+      <figcaption>Figure 2: This is an example of an Eclipsing Binary Star and how the light is blocked by a companion star. This figure also shows the graph of how the light is perceived.</figcaption>
+    </figure>
+  </div>
+</div>
 
 
 
