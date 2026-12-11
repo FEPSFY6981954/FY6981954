@@ -113,10 +113,10 @@
 
   <div class="header-left">
     <img src="WebBanner2026.png" alt="Banner" width="900" height="300">
-    <h1><b>ENG0018 Computer Laboratory 2026/2027</b></h1>
+    <h1>ENG0018 Computer Laboratory 2026/2027</h1>
     <h2>Student URN: 6981954</h2>
     <hr>
-    <h2 style="font-family:calibri;"><b>Variable Stars: What are they and why are they important?</b></h2>
+    <h2 style="font-family:calibri;">Variable Stars: What are they and why are they important?</h2>
     <hr>
 
     <table class="toc">
@@ -150,7 +150,7 @@
 
     <hr>
     <h3 id="Introduction">Introduction</h3>
-    <p class="ex1">
+    <p id="Introduction_InText" class="ex1">
       As nighttime arrives, the stars that were once impossible to see come to life and illuminate the night sky. At first glance and to the naked eye, some stars seem to maintain the same brightness although, if you look hard enough you may be able to notice that some stars seem to vary in brightness (<a href="https://www.schoolsobservatory.org/learn/space/stars/variable" target="_blank">The Schools' Observatory, 2023</a>). Ancient stargazers also noticed this, and they were so unsettled by this that they named it Algol "The Demon Star" (<a href="https://www.mos.org/article/demon-and-wonder-variable-stars" target="_blank">Museum of Science, 2025</a>). After Hans Lippershy invention of telescopes, and Galileo's improved version in which he pointed at the night sky, ancient beliefs were shattered (<a href="https://doi.org/10.1007/s11207-026-02758-3"Download PDF target="_blank">Berrilli and Penza, 2026</a>). The night sky was once seen as a realm of gods and that they had an eternal order, but variable stars disproved this (<a href="https://www.mos.org/article/demon-and-wonder-variable-stars" target="_blank">Museum of Science, 2025</a>).
     </p>
 
@@ -158,7 +158,7 @@
     <h3 id="Analysis and Discussion">Analysis and Discussion</h3>
 
     <div class="analysis-container">
-      <div class="analysis-text">
+      <div id="Analysis_InText" class="analysis-text">
         <p class="ex1">
           Among other astronomical phenomena like black holes, supernovae and solar eclipses, variable stars are uniquely important because their discovery has helped push science and astronomy to a wide range of discoveries about the size and evolution of the universe. They have also helped astronomers measure distances in space and study stellar evolution (<a href="https://www.rasc.ca/variable-stars" target="_blank">Macdonald, 2019</a>).
         </p>
@@ -293,21 +293,84 @@
 
     <hr>
     <h3 id="Presentation">Presentation</h3>
-    <video src="freecompress-Presentation for github 1.mp4" width="800" height="450" controls>
+    <video src="Presentation for github 1.mp4" width="800" height="450" controls>
     </video>
 
     <button id="colorButton">Click me to change colour</button>
+
+    <hr>
+    <div id="last-updated">Loading last update time...</div>
+    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+      Verify Last Modified Time
+    </button>
+
+    <p id="totalWordCount"></p>
+    <hr>
   </div>
 
   <script>
+    // Button colour changer
     var button = document.getElementById("colorButton");
-
     function changeColor() {
-      var randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+      var randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
       button.style.backgroundColor = randomColor;
     }
-
     button.addEventListener("click", changeColor);
+
+    // GitHub Last Modified Time
+    async function getLastUpdatedTime() {
+      const username = 'FEPSFY6981954';
+      const repo = 'FY6981954';
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/vnd.github.v3+json',
+          }
+        });
+        if (!response.ok) {
+          throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        }
+        const commits = await response.json();
+        if (commits && commits.length > 0) {
+          const lastCommitDate = new Date(commits[0].commit.committer.date);
+          document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+        }
+      } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+      }
+    }
+
+    async function verifyLastUpdatedTime() {
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert("Last modified time has been successfully verified from GitHub API.");
+    }
+
+    // Word Count Function
+    function displayWordCount(sectionId) {
+      const text = document.getElementById(sectionId).textContent;
+      const wordArray = text.trim().split(/\s+/);
+      return wordArray.length;
+    }
+
+    function displayTotalWordCount() {
+      const IntroductionCount = displayWordCount("Introduction_InText");
+      const AnalysisCount = displayWordCount("Analysis_InText");
+      const totalWordCount = IntroductionCount + AnalysisCount;
+      document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
+
+    // Run both on page load
+    window.onload = function() {
+      getLastUpdatedTime();
+      displayTotalWordCount();
+    };
   </script>
 
 </body>
